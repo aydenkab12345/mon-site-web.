@@ -1,0 +1,443 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial,sans-serif;
+}
+
+body{
+    background: #f0f2f5;
+}
+
+.topbar{
+    background: #1877f2;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo{
+    width: 40px;
+    height: 40px;
+    background: white;
+    color: #1877f2;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 5px;
+}
+
+.topbar input{
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+}
+
+.topbar button{
+    background: white;
+    color: #1877f2;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.menu{
+    background: #1e4bb8;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.menu a{
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container{
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+body{
+    margin: 0;
+    background: #f0f2f5;
+    font-family: Arial, sans-serif;
+}
+
+.cover-photo{
+    height: 255px;
+    position: relative;
+}
+
+.cover-photo img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-picture{
+    position: relative;
+    margin-top: -90px;
+    margin-left: 20px;
+}
+
+.profile-picture img{
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+}
+
+.profile-info{
+    padding: 20px;
+}
+
+.profile-info h1{
+    font-size: 45px;
+    margin: 0;
+}
+
+.profile-info span{
+    color: #65676b;
+    font-size: 22px;
+}
+
+.profile-info p{
+    font-size: 22px;
+}
+
+.story-btn{
+    width: 95%;
+    height: 55px;
+    background: #1877f2;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.edit-btn{
+    width: 80%;
+    height: 55px;
+    border: none;
+    border-radius: 12px;
+    margin-top: 10px;
+    background: #e4e6eb;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.more-btn{
+    width: 60px;
+    height: 55px;
+    border: none;
+    border-radius: 12px;
+    background: #e4e6eb;
+}
+
+.note-bubble{
+    position: absolute;
+    top: 180px;
+    left: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 25px;
+    font-size: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.2);
+}
+            .cover{
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+            }
+
+            .avatar{
+                position: absolute;
+                bottom: -60px;
+                left: 40px;
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                border: 4px solid #fff;
+                object-fit: cover;
+            }
+          
+
+.post-box, 
+.friend-requests{
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.create-post{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.create-post img{
+    width: 60px;
+    height: 60px;
+    border-radius: 5px;
+}
+
+.create-post input{
+    flex: 1;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+}
+
+.create-post button{
+    background: #1877f2;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.actions{
+    margin-top: 15px;
+}
+
+.actions a{
+    text-decoration: none;
+    color: #555;
+    margin-right: 15px;
+}
+
+.friend{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+.friend img{
+    border-radius: 50%;
+}
+
+.friend button{
+    margin-left: auto;
+    background: #42b72a;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.top-menu{
+    background: #3b5998;
+    padding: 12px;
+}
+
+.top-menu a{
+    color: #fff;
+    text-decoration: none;
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+.post{
+    background: white;
+    margin-top: 15px;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.post img{
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+.post-actions{
+    margin-top: 10px;
+}
+
+.post-actions button{
+    border: none;
+    background: #f0f2f5;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.friend-card{
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.1);
+}
+
+.friend-card img{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.friend-info{
+    flex: 1;
+}
+
+.friend-info h4{
+    margin: 5px 0 0;
+    color: gray;
+    font-size: 15px;
+}
+
+.add-btn{
+    background: #1877f2;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.add-btn :hover{
+    background: #166fe5;
+}
+
+.title{
+    margin: 20px 0;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.request-card{
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.request-card img{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.request-info{
+    flex: 1;
+}
+
+.request-info h3{
+    margin: 0;
+}
+
+.request-info p{
+    color: #65676b;
+    margin: 5px 0 10px;
+}
+
+.buttons{
+    display: flex;
+    gap: 10px;
+}
+
+.confirm-btn{
+    background: #1877f2;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: #166fe5;
+}
+
+.delete-btn{
+    background: #e4e6eb;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.delete-btn:hover{
+    background: #d8dadf;
+}
+
+.friend-request-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+}
+
+.count{
+    background: #1877f2;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+.badge{
+    background: red;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.accepted{
+    color: green;
+    font-weight: bold;
+}
+
+Bleu principal : #0072FF
+Bleu clair : #00C6FF
+Blanc : #FFFFF
+Noir : #0F172A
+
+.video-post-box{
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px;
+}
+
+.video-post-box button{
+    margin-top: 10px;
+    background: #0066ff;
+    color: white;
+}
+
+.video-card{
+    background: white;
+    padding: 15px;
+    margin: 20px;
+    border-radius: 15px;
+}
+
+.video-card video{
+    width: 100%;
+    max-height: 500px;
+    border-radius: 10px;
+}
