@@ -1,14 +1,1185 @@
  <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Social Network</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header class="topbar">
+        <div class="logo">e</div>
+        <input type="text" placeholder="Search Elysan">
+        <button><Search></Search></button>
+    </header>
+
+    <nav class="menu">
+        <ul class="menu">
+            <li><a href="home.php">Home</a></li>
+            <li> <a href="profil.php">Profil</a></li>
+            <li><a href="messages.php">Messages(1)</a></li>
+            <li><a href="notifications.php">Notifications</a></li>
+            <li><a href="chats.php">Chat(785)</a></li>
+            <li><a href="friends.php">Friends(802)</a></li>
+            <li><a href="pages.php">Pages(67)</a></li>
+            <li><a href="groups.php">Groups(99)</a></li>
+        </ul>
+    </nav>
+
+    <!DOCTYPE html>
     <html lang="fr">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Mon site web</title>
-        </head>
+
+        <title>Mon profil</title>
+
+        <style>
+            * {
+                margin: 0;  
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                background: #181818;
+                font-family: Arial, sans-serif;
+            }
+
+            /* CONTENEUR PROFIL */
+            .profil {
+                width: 100%;
+                max-width: 900px;
+                margin: auto;
+                background: #242424;
+                min-height: 430px;
+            }
+
+            /* PHOTO COUVERTURE */
+            .couverture {
+                width: 100%;
+                height: 300px;
+                position: relative;
+                background: #555;
+            }
+
+            .couverture img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            /* BOUTON CAMERA COUVERTURE */
+            .camera-couverture {
+                position: absolute;
+                right: 18px;
+                bottom: 18px;
+                width: 65px;
+                border-radius: 50%;
+                background: #080808;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 28px;
+                cursor: pointer;
+                border: 4px solid #333;
+            }
+
+            /* ZONE PHOTO PROFIL */
+            .zone-profil {
+                position: relative;
+                height: 120px;
+            }
+
+            /* PHOTO PROFIL */
+            .photo-profil {
+                position: absolute;
+                width: 260px;
+                height: 260px;
+                border-radius: 50%;
+                top: -175px;
+                left: 25px;
+                border: 4px solid #333;
+                background: #444;
+            }
+
+            .photo-profil img{
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 50%;
+            }
+
+            /* CAMERA PROFIL */
+            .camera-profil {
+                position: absolute;
+                bottom: 5px;
+                right: 8px;
+                width: 70px;
+                height: 70px;
+                background: #080808;
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 28px;
+                cursor: pointer;
+                border: 4px solid;
+            }
+
+            /* BULLE NOTE */
+            .note {
+                position: absolute;
+                top: -250px;
+                left: 25px;
+                width: 190px;
+                padding: 25px 15px;
+                background: #303030;
+                color: white;
+                border-radius: 40px;
+                text-align: center;
+                font-size: 23px;
+                cursor: pointer;
+                z-index: 3;
+            }
+
+            /* MOBILE */
+            @media(max-width: 600px) {
+                .couverture {
+                    height: 300px;
+                }
+
+                .photo-profil {
+                    width: 260px;
+                    height: 260px;
+                    top: -175px;
+                }
+
+                .note {
+                    font-size: 22px;
+                }
+            }
+        </style>
+    </head>
+    
     <body>
-       <h1>Bienvenue sur mon site wet !</h1>
-       <p>Je suis Ayden Mulamba.</p>
-       <p>Voici mon premier site hébergé avec GitHub.</p>
-     </body>
+        
+        <div class="profil">
+
+            <!-- PHOTO COUVERTURE -->
+
+            <div class="couverture">
+
+                <img id="imageCouverture" src="https://placeholder.co/900x300/555555/ffffff?text=Photo+de+couverture" alt="photo de couverture">
+
+                <label class="camera-couverture" for="uploadCouverture">
+
+                </label>
+                    <input type="file" 
+                    id="uploadCouverture"
+                    accept="image/*"
+                      hidden>
+            </div>
+
+            <!-- PHOTO PROFIL -->
+             <div class="zone-profil">
+
+                <div class="photo-profil">
+
+                    <img id="imageProfil" src="https://placeholder.co/300x300/444444/ffffff?text"alt="Photo de profil">
+
+                     <label class="camera-profil" for="uploadProfil">
+
+                     </label>
+                         <input type="file"
+                         id="uploadProfil"
+                         accept="image/*"
+                           hidden>
+                </div>
+
+                <!-- NOTE -->
+                 <div class="note">
+                    Partagez une<br>note...
+                 </div>
+
+             </div>
+
+        </div>
+
+        <script>
+            // MODIFIER PHOTO PROFIL 
+            document.getElementById("uploadProfil")
+            .addEventListener("change", function(event) {
+
+                const fichier = event.target.files[0];
+
+                if (fichier && fichier.type.startWish("image/")) {
+                    const url = URL.createObjectURL(fichier);
+                    const image = document.getElementById("imageProfil");
+
+                    image.onload = function() {
+
+                        URL.revokeObjectURL(url);
+                    };
+
+                    image.src = url;
+                }
+            });
+
+            // MODIFIER PHOTO COUVERTURE
+            document.getElementById("uploadcouverture")
+            .addEventListener("change", function(event) {
+                
+                const fichier = event.target.files[0];
+
+                if (fichier && fichier.type.startWish("image/")) {
+                    const url = URL.createObjectURL(fichier);
+                    const image = document.getElementById("imageCouverture");
+
+                    image.onload = function() {
+
+                        URL.revokeObjectURL(url);
+                    };
+
+                    image.src = url;
+                }
+            });
+
+        </script>
+
+    </body>
     </html>
          
+    
+
+    <div class="post-box">
+        <h3>Share with Public</h3>
+        <p>Write something below</p>
+
+        <div class="create-post">
+            <img src="https://via.placeholder.com/50" alt="">
+            <input type="text" placeholder="What's on your mind ?">
+            <button>Post</button>
+        </div>
+
+        <!DOCTYPE html>
+        <html lang="fr">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Publer un Statut</title>
+
+            <style>
+                *{
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                    font-family: Arial, sans-serif;
+                }
+
+                body{
+                   background: #f0f2f5; 
+                   padding: 20px;
+                }
+
+                .post-box{
+                    max-width: 6000px;
+                    margin: auto;
+                    background: #fff;
+                    border-radius: 15px;
+                    padding: 15px;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                }
+
+                .user{
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+
+                .user img{
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50px;
+                }
+
+                textarea{
+                    width: 100%;
+                    border: none;
+                    resize: none;
+                    padding: 10px;
+                    font-size: 16px;
+                    margin-top: 10px;
+                    outline: none;
+                }
+
+                .actions{
+                    display: flex;
+                    justify-content: center;
+                    margin-top: 15px;
+                }
+
+                button{
+                    background: #1877f2;
+                    color: white;
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    font-size: 15px;
+                }
+
+                button:hover{
+                    background: #166fe5;
+                }
+
+                .preview{
+                    margin-top: 20px;
+                }
+
+                .post{
+                    background: white;
+                    border-radius: 12px;
+                    padding: 15px;
+                    margin-top: 10px;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                }
+
+                .post-time{
+                    color: gray;
+                    font-size: 12px;
+                    margin-top: 5px;
+                }
+            </style>
+        </head>
+         <body>
+            
+            <div class="post-box">
+
+                <div class="user">
+                    <img src="clay-banks-xvnPgm6lnAs-unsplash.jpg" alt="">
+                    <strong>Votre Nom</strong>
+                </div>
+
+                <textarea name="" id="StatutText" rows="4" placeholder="Que voulez-vous partager"></textarea>
+
+                <div class="actions">
+                    <span id="counter">100 caractères</span>
+                    <button onclick="publishStatus()">Publier</button>
+                </div>
+
+            </div>
+
+            <div class="preview" id="postsContainer"></div>
+
+            <script>
+                const textArea = document.getElementById("statutsText");
+                const counter = document.getElementById("counter");
+
+                textArea.addEventListener("input",() =>{
+                    counter.innerText = textArea.value.length + "caractères";
+                });
+
+                function publishStatus(){
+
+                    let text = textArea.value.trim();
+
+                    if(text === ""){
+                        alert("Veuillez écrire un statut.");
+                        return;
+                    }
+
+                    let post = document.createElement("div");
+                    post.className = "post";
+
+                    let date = new Date();
+
+                    
+
+                    document.getElementById("postsContainer").prepend(post);
+
+                    textArea.value = "";
+                    counter.innerText = "100 caractères";
+
+                }
+                </script>
+
+         
+        </body>
+         </html>
+
+
+        </html>
+
+        <div class="video-post-box">
+
+            <h3>Publier une vidéo</h3>
+
+            <input type="file" id="videoInput" accept="video/*">
+
+            <button onclick="publierViedeo()">Pulier</button>
+            <video controls width="100%" src="">
+                <source src="video.mp4" type="video/mp4">
+                <button onclick="like(this)">J'aime <span>0</span></button>
+
+                <script>
+                    function like(btn) {
+                        let count = btn.querySelector('span');
+                        count.innerText = parseInt(count.innerText)+1;
+                    }
+
+                </script>
+
+                <input type="text" id="comment">
+                <button onclick="addComment()">Commenter</button>
+
+                <div id="comments"></div>
+
+                <script>
+                    function addComment(){
+
+                        let txt=document.getElementById('comment').value;
+
+                        document.getElementById('comments').innerHTML+=
+                        '<p>'+txt+'</p>'
+                    }
+                </script>
+
+                <button onclick="sharePost()">
+                    Partager
+                </button>
+
+                <script>
+                    function sharePost(){
+                        alert("Publication partagée");
+                    }
+                </script>
+
+                <div class="video-feed">
+
+                    <div class="video-card">
+                        <video controls src="">
+                            <source src="video1.mp4">
+                        </video>
+                    </div>
+
+                    <div class="video-card">
+                        <video controls src="">
+                            <source src="video2.mp4">
+                        </video>
+                    </div>
+                </div>
+            </video>
+
+            <input id="msg" type="text">
+            <button onclick="sendMsg">Envoyer</button>*
+
+            <div id="chat"></div>
+
+            <script>
+                function sendMsg(){
+
+                    let msg=document.getElementById('msg').value;
+
+                    document.getElementById('chat').innerHTML+=
+                    "<p>"+msg+"</p>"
+
+                }
+            </script>
+
+            <button>Ajouter comme ami</button>
+            <button>Suivre</button>
+
+            <input type="file" accept="image/*,video/*">
+        </div>
+
+        <hr>
+        <div id="videoFreed"></div>
+
+        <div class="actions">
+            <ul class="actions">
+                <li><a href="captur.php">Photo</a></li>
+                <li><a href="feeling.php">Feeling</a></li>
+                <li><a href="more.php">...More</a></li>
+            </ul>
+        </div>
+
+        <div class="post">
+            <div class="Post-header">
+                <img src="https://via.placeholder.com/50" alt="">
+                <div>
+                    <b>Ayden Mulamba</b><br>
+                    <small>Just now</small>
+                </div>
+
+                <div class="post">
+
+                    <div class="post-header">
+                        <img src="https://via.placeholder.com/50" alt="">
+                        <div>
+                            <b>User Demo</b><br>
+                            <small>2 minutes ago</small>
+                        </div>
+                    </div>
+
+                    <p>This is the demonstration publication.</p>
+
+                    <div class="post-actions">
+                        <button>Like</button>
+                        <button>Comment</button>
+                        <button>Share</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="friend-requests">
+        <h3>Friend Requests</h3>
+
+        <div class="friend">
+            <img src="https://via.placeholder.com/50" alt="">
+            <span>Ayden Ally</span>
+            <button>Accept</button>
+        </div>
+
+        <div class="friend">
+            <img src="https://via.placeholder.com/50" alt="">
+            <span>Jane Smith</span>
+            <button>Accept</button>
+        </div>
+    </div>
+
+    <div class="Post">
+
+        <div class="Post-header">
+            <img src="al.jpg" width="100" alt="">
+            <h4>Ayden Mulamba</h4>
+        </div>
+
+        <p>Welcome in my social media.</p>
+
+        <div class="post-actions">
+            <button>Like</button>
+            <button>Comment</button>
+            <button>Share</button>
+        </div>
+    </div>
+
+    <div class="friend-request-header">
+        <h2 class="title">Invitations d'amis</h2>
+        <span class="count">15</span>
+        <span class="accepted">Now you are friend</span>
+        <span class="accepted">
+            Accepted Invitation
+        </span>
+        <li>
+            <a href="friend_request.php">
+                <i class="fas fa-user-plus"></i>
+                Invitations
+                <span class="badge">5</span>
+            </a>
+        </li>
+    </div>
+
+    <div class="request-card">
+        <img src="coca.jpg" alt="Profil">
+        <div class="request-info">
+            <h3>Maria Tokyo</h3>
+            <p>12 amis en commun</p>
+            <div class="buttons">
+                <button class="confirm-btn">Confirm</button>
+                <button class="delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="request-card">
+        <img src="t.jpg" alt="Profil">
+        <div class="request-info">
+            <h3>Denver Berlin</h3>
+            <p>6 amis en commun</p>
+            <div class="buttons">
+                <button class="confirm-btn">Confirm</button>
+                <button class="delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="request-card">
+        <img src="christina-wocintechchat-com-m-glRqyWJgUeY-unsplash.jpg" alt="Profil">
+        <div class="request-info">
+            <h3>Claudia Pina</h3>
+            <p>19 amis en commun</p>
+            <div class="buttons">
+                <button class="confirm-btn">Confirm</button>
+                <button class="delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="request-card">
+        <img src="m.jpg" alt="Profil">
+        <div class="request-info">
+            <h3>Frienki</h3>
+            <p>11 amis en commun</p>
+            <div class="buttons">
+                <button class="confirm-btn">Confirm</button>
+                <button class="delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="request-card">
+        <img src="microsoft-copilot-qUJ8fgoaLTg-unsplash.jpg" alt="Profil">
+        <div class="request-info">
+            <h3>Alexia Fernandez</h3>
+            <p>2 amis en commun</p>
+            <div class="buttons">
+                <button class="confirm-btn">Confirm</button>
+                <button class="delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="request-card">
+        <p>8 amis en commun</p>
+
+        <div class="buttons">
+            <button class="confirm-btn">Confirm</button>
+            <button class="delete-btn">Delete</button>
+        </div>
+    </div>
+
+    <ul class="menu">
+        <li><a href="friends.php">Friends</a></li>
+        <li><a href="friend_requests.php">Invitations</a></li>
+        <li><a href="suggestions.php">People can you may know</a></li>
+        <li><a href="blocked.php">Blocked user</a></li>
+    </ul>
+
+    <div class="section-title">
+        People you may know
+    </div>
+
+    <div class="friend-card">
+        <img src="al.jpg" alt="Profil">
+        <div class="friend-info">
+            <h4>Ayden Mulamba</h4>
+            <p>People you may know</p>
+        </div>
+        <button class="add-btn">Add Friend</button>
+    </div>
+
+    <div class="friend-card">
+        <img src="alexiz-mora-YRU6YD-scYo-unsplash.jpg" alt="Profil">
+        <div class="friend-info">
+            <h4>Marie kanku</h4>
+            <p>People you may know</p>
+        </div>
+        <button class="add-btn">Add Friend</button>
+    </div>
+
+    <div class="friend-card">
+        <img src="sofia-I3ZrhRNNXco-unsplash.jpg" alt="Profil">
+        <div class="friend-info">
+            <h4>Sofia Hernandez</h4>
+            <p>People you may know</p>
+        </div>
+        <button class="add-btn">Add Friend</button>
+    </div>
+
+    <div class="friend-card">
+        <img src="o.jpg" alt="Profil">
+        <div class="friend-info">
+            <h4>Lopez Minoz</h4>
+            <p>People you may know</p>
+        </div>
+        <button class="add-btn">Add Friend</button>
+    </div>
+
+    <div class="friend-card">
+        <img src="p.jpg" alt="Profil">
+        <div class="friend-info">
+            <h4>Yanick</h4>
+            <p>People you may know</p>
+        </div>
+        <button class="add-btn">Add Friend</button>
+    </div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width, initial-scale=1.0">
+   <title>Paramètre</title>
+
+   <link rel="stylesheet" href="https://cdnj.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+   <style>
+    body{
+        font-family: Arial, sans-serif;
+        background: #efefef;
+        margin: 0;
+        padding: px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .menu-item{
+        background: white;
+        padding: 18px;
+        margin-bottom: 12px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .menu-item:hover{
+        background: #f7f7f7;
+    }
+
+    .menu-left{
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .icon{
+        font-size: 22px;
+        color: #555;
+    }
+
+    .language-box{
+        display: none;
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: -5px;
+        margin-bottom: 15px;
+    }
+
+    .language-box select{
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    .logout{
+        color: red;
+        font-weight: bold;
+    }
+   </style>
+</head>
+
+<body>
+    
+    <div class="settings-container">
+
+        <div class="section-title">
+            Paramètres et vie privée
+        </div>
+
+        <div class="menu-item">
+            <div class="menu-left">
+                <i class="fas fa-lock icon"></i>
+                <span>Paramètres</span>
+            </div>
+        </div>
+
+        <div class="menu-item">
+            <div class="menu-left">
+                <i class="fas fa-user-shield icon"></i>
+                <span>Raccourcis de confidentialité</span>
+            </div>
+        </div>
+
+        <div class="menu-item">
+            <div class="menu-left">
+                <i class="fas fa-clock icon"></i>
+                <span>Temps passé sur Elysan</span>
+            </div>
+        </div>
+
+        <div class="menu-item" onclickoption>
+            <select name="" id="">
+            <option value="">French</option>
+            <option value="">Spain</option>
+            <option value="">Portugues</option>
+            <option value="">Deutsch</option>
+            <option value="">Italiano</option>
+            <option value="">Nederlangs</option>
+            <option value="">Pyccknn</option>
+            <option value="">Turkçe</option>
+            <option value="">English</option>
+            <option value="">Mandarin</option>
+            <option value="">Swahili</option>
+            <option value="">Lingala</option>
+            <option value="">Tshiluba</option>
+            <option value="">Kikongo</option>
+            </select> 
+    </div>
+
+    <div class="menu-item">
+        <div class="menu-left">
+            <i class="fas fa-mobile-alt icon"></i>
+            <span>Economiseur de données</span>
+            </énérateur de code></span>
+        </div>
+    </div>
+
+    <a href="logout.php">
+        <div class="menu-item logout">
+        <div class="menu-left">
+            <i class="fas fa-sign-out-alt icon"></i>
+            <span>Déconnexion</span>
+        </div>
+    </div>
+    <a href="register.php" class="menu-item">
+        <div class="menu-left">
+       <i class="fas fa-sign-in-alt icon"></i>
+            <span>Connexion</span>
+    </div>
+    </a>
+            <a href="register.php" class="menu-item">
+                <div class="menu-left">
+                    <i class="fas fa-user-plus icon"></i>
+                    <span>Créer un compte</span>
+                </div>
+            </a>
+    </a>
+
+    <script>
+        function toggleLanguage(){
+            let lang = document.getElementById("language");
+
+            if(lang.style.display==="block"){
+                lang.style.display="none"
+            }else{
+                lang.style.display="block";
+            }
+        }
+
+        function toggleDarkMode(){
+            document.body.classList.toggle("dark");
+        }
+
+        document.head.insertAdjacentHTML("beforeend",
+            <style>
+                .dark{
+                    background: #1c1c1c;
+                    color: white;
+                }
+
+                .dark .menu-item{
+                    background: #2e2e2e;
+                    color: white;
+                }
+
+                .dark .language-box{
+                    background: #2e2e2e;
+                }
+                </style>
+        );
+    </script>
+
+    <div class="menu-item">
+        <div class="menu-left">
+            <i class="fas fa-user-lock icon"></i>
+            <span>Connexion et sécurité</span>
+        </div>
+    </div>
+
+    <!-- Connexion et sécurité -->
+    <div class="menu-item">
+        <div class="menu-left">
+            <i class="fas fa-user-lock icon"></i>
+            <span>Connexion et sécurité</span>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+     <div class="menu-item">
+        <div class="menu-left">
+            <i class="fas fa-bell icon"></i>
+            <span>Notifications</span>
+        </div>
+     </div>
+
+     <!-- Amis -->
+      <div class="menu-item">
+        <div class="menu-left">
+            <i class="fas fa-user-friends icon"></i>
+            <span>Amis</span>
+        </div>
+      </div>
+
+      <!-- Blocage -->
+       <div class="menu-item">
+        <div class="menu-left">
+            <i class="fas fa-ban icon"></i>
+            <span>Blocage</span>
+        </div>
+       </div>
+
+       <!-- Historique -->
+        <div class="menu-item">
+            <div class="menu-left">
+                <i class="fas fa-history icon"></i>
+                <span>Historique d'activité icon</span>
+            </div>
+        </div>
+
+        <!-- Centre d'aide -->
+         <div class="menu-item">
+            <div class="menu-left">
+                <i class="fas fa-question-circle icon"></i>
+                <span>Centre d'aide</span>
+            </div>
+         </div>
+
+         <!-- A propos -->
+          <div class="menu-item">
+            <div class="menu-left">
+                <i class="fas fa-info-circle icon"></i>
+                <span>A propos</span>
+            </div>
+          </div>
+
+    <div class="language-box" style="display: block;">
+        <ul style="list-style: none;padding;">
+            <li>Email de connexion</li>
+            <li>Changer le mot de passe</li>
+            <li>Authentification à deux facteurs</li>
+            <li>Appareils connectès</li>
+            <li>Alertes de sécurité</li>
+        </ul>
+    </div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width, initial-scale=1.0">
+    <title>Connexion</title>
+
+    <link rel="stylesheet" href="https://cdnj.cloudflare.com/ajax/libs/font-awesome/6.5.1/all.min.css">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial,sans-serif;
+        }
+
+        body{
+            background: linear-gradient(180deg,#0b1628,#08111c,#031524);
+            min-height: 100vh;
+        }
+
+        .container{
+            width: 95%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .logo{
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo i{
+            font-size: 80px;
+            color: #1877f2;
+        }
+
+        .input-box{
+            margin-bottom: 15px;
+        }
+
+        .input-box input{
+            width: 100%;
+            padding: 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 15px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .input-box input::placeholder{
+            color: #a0a0a0;
+        }
+
+        .login-btn{
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 30px;
+            background: #1877f2;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .login-btn:hover{
+            background: #166fe5;
+        }
+
+        .forgot{
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .forgot a{
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .bottom{
+            margin-top: 120px;
+        }
+
+        .create-account{
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #1877f2;
+            background: transparent;
+            color: #1877f2;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .meta{
+            text-align: center;
+            margin-top: 25px;
+            color: white;
+            font-size: 28px;
+        }
+
+        .meta span{
+            font-size: 18px;
+            margin-left: 5px;
+        }
+
+        .language{
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .language select{
+            background: transparent;
+            color: white;
+            border: 1px solid #1877f2;
+            border-radius: 20px;
+            padding: 10px;
+            width: 200px;
+        }
+
+        .language option{
+            color: black;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="logo">
+            <i class="fab fa-elysan"></i>
+        </div>
+
+        <div class="language">
+            <select name="" id="">
+                <option value="">French</option>
+                <option value="">English</option>
+                <option value="">Portugues</option>
+                <option value="">Espan</option>
+                <option value="">Deutsch</option>
+                <option value="Italiano"></option>
+                <option value="">Swahili</option>
+                <option value="">Lingala</option>
+                <option value="">Tshiluba</option>
+                <option value="">Kikongo</option>
+            </select>
+        </div>
+
+        <form action="login.php" method="POST">
+           
+            <div class="input-box">
+                <input type="text" name="email" placeholder="Numéro mobile ou adresse email" required>
+            </div>
+
+            <div class="input-box">
+                <input type="password" name="password" placeholder="Mot de passe">
+            </div>
+
+            <button type="submit" class="login-btn">Se connecter</button>
+        </form>
+
+        <div class="forgot">
+            <a href="forgot_password.php">Mot de passe</a>
+        </div>
+
+        <div class="bottom">
+
+            <button class="create-account" onclick="window.location='register.php'">Céer un nouveau compte</button>
+
+            <div class="">
+                <span></span>
+                <script>
+                    document.addEventListener("contextmenu", e =>e.preventDefault());
+                </script>
+            </div>
+        </div>
+    </div>
+
+    <div id="cover">
+        <img src="copilot_image_1796024209358.png" id="logo" alt="">
+    </div>
+
+    <style>
+        #cover{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle,#004cff,#00142d);
+        }
+
+        #logo{
+            width: 250px;
+            cursor: pointer;
+            transition: 5s;
+        }
+
+        #logo:hover{
+            transform: scale(1.1);
+        }
+    </style>
+
+    <footer>
+        <p>&copy; 2026 Our Social Media</p>
+    </footer>
+</body>
+</html>
