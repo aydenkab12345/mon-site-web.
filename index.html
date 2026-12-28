@@ -709,6 +709,38 @@
         </div>
         <button class="add-btn">Add Friend</button>
     </div>
+ <script>
+  
+         document.addEventListener("click", function(e) {
+            const bouton = e.target.closest("button");
+            if (!button) return;
+
+            const texte = bouton.textContent.trim().to LowerCase();
+
+            if (texte === "confirm") {
+                bouton.textContent = "Friends ";
+                bouton.disabled = true;
+
+                const carte = bouton.parentElement;
+                const supprimer = [...carte.querySelectorAll("button")]
+                .find(b=> b.textContent.trim().toLowerCase() ==="delete");
+
+                if (supprimer) supprimer.remove();
+                
+            }
+
+            if (texte === "delete") {
+                const carte = bouton.closest(".friend-card");
+
+                if (carte) {
+                    carte.remove();
+                } else {
+                    bouton.textContent = "Deleted ";
+                    bouton.disabled = true;
+                }
+            }
+        });
+ </script>
 </body>
 </html>
 
